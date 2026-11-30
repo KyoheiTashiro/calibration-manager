@@ -84,7 +84,7 @@ describe('エクスポート(§11)', () => {
     expect(capture.blob).toBeInstanceOf(Blob);
     // なぜ ignoreBOM か: Blob.text() は UTF-8 デコード仕様で先頭 BOM を除去するため、
     // BOM 付与を検証するには生バイトを BOM 保持デコードで読む必要がある。
-    if (!(capture.blob instanceof Blob)) throw new Error('blob が Blob ではありません');
+    if (!(capture.blob instanceof Blob)) throw new TypeError('blob が Blob ではありません');
     const buffer = await capture.blob.arrayBuffer();
     const text = new TextDecoder('utf-8', { ignoreBOM: true }).decode(buffer);
     expect(text.startsWith(CSV_BOM)).toBe(true);
@@ -99,7 +99,7 @@ describe('エクスポート(§11)', () => {
     renderWithStore(<Settings />);
     await userEvent.click(screen.getByRole('button', { name: '機器' }));
     expect(capture.blob).toBeInstanceOf(Blob);
-    if (!(capture.blob instanceof Blob)) throw new Error('blob が Blob ではありません');
+    if (!(capture.blob instanceof Blob)) throw new TypeError('blob が Blob ではありません');
     const buffer = await capture.blob.arrayBuffer();
     const text = new TextDecoder('utf-8', { ignoreBOM: true }).decode(buffer);
     expect(text).toContain('id,managementNo,name');
