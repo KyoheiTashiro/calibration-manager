@@ -9,15 +9,11 @@ const SAMPLE_OPTIONS = [
   { value: 'monthly', label: '月次' },
 ] as const;
 
-// なぜ: Select は value/onChange 必須の制御コンポーネントのため、Storybook 上でも
-// 実際の開閉・選択操作を確認できるよう render 用に最小限の state を持つラッパーを用意する。
 const ControlledSelect = (args: ComponentProps<typeof Select>): ReactElement => {
   const [value, setValue] = useState(args.value);
   return <Select {...args} value={value} onChange={setValue} />;
 };
 
-// なぜ: args.onChange は ControlledSelect が実際には使わず setValue に差し替えるが、
-// Props.onChange が必須のため story の args を満たす placeholder として用意する。
 const noop = (): void => {
   // no-op
 };

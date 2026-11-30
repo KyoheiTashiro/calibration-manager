@@ -18,8 +18,6 @@ import {
   type Vendor,
 } from '@/store/types';
 import { daysInMonth, formatIsoDate } from '@/utils/time';
-// なぜワイルドカード import か: fast-check は `fc.integer()` のようにプレフィックス付きで使うのが
-// 公式慣習であり、named import では `string` / `record` 等の汎用名がスコープを汚染するため。
 import * as fc from 'fast-check';
 
 // なぜこの範囲か: 機器台帳で現実に扱う年代をカバーしつつ、閏年（2000年・2024年等）と
@@ -54,7 +52,6 @@ export const vendorArb: fc.Arbitrary<Vendor> = fc.record({
   isCalibrator: fc.boolean(),
   contactPerson: optionalArb(fc.string()),
   email: optionalArb(fc.string()),
-  // なぜ半角数字・ハイフンのみか: 電話番号形式チェック(PHONE_PATTERN)を通る値のみ生成するため
   phone: optionalArb(fc.stringMatching(PHONE_PATTERN)),
   standardLeadTimeDays: optionalArb(dayCountArb),
   note: optionalArb(fc.string()),

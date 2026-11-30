@@ -1,5 +1,3 @@
-# なぜ: lint失敗がデプロイをブロックしないよう、独立したワークフローとして分離する
-# （docs/architecture/tech-stack.md「CI構成の方針」）。
 name: lint
 
 on:

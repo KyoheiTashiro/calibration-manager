@@ -1,5 +1,3 @@
-# なぜ: format失敗がlintやデプロイをブロックしないよう、独立したワークフローとして分離する
-# （docs/architecture/tech-stack.md「CI構成の方針」）。
 name: format
 
 on:

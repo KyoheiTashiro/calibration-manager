@@ -22,8 +22,6 @@ export const TocFab = ({ sections, topSection }: Props): ReactElement => {
     isOpen,
   );
 
-  // なぜ Escape だけ別購読か: AppLayout のオーバーレイと同様、外側クリックに加えEscでも
-  // 閉じる必要があるため。開いている間だけ購読し、閉じたら必ず解除する。
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {

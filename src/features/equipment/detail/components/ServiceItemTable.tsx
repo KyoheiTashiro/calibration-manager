@@ -104,8 +104,6 @@ export const ServiceItemTable = ({
                 <Td>{CYCLE_LABELS[serviceItem.cycle]}</Td>
                 <Td>{personLabelOf({ persons }, serviceItem.personId)}</Td>
                 <Td>{serviceItem.nextDueDate}</Td>
-                {/* なぜ td 直下に Button を並べるか: equipment/list や VendorList と同様、
-                  div でラップするとjsx-a11yのボタンラベル探索深度を超えるためtdをflex化する */}
                 <Td className='flex gap-2' truncate={false}>
                   <Button
                     variant='secondary'

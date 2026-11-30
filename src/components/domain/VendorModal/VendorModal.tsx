@@ -46,7 +46,6 @@ export const VendorModal = ({ open, vendor, onClose }: Props): ReactElement => {
     formState: { errors, isDirty },
   } = useForm<FormType>({
     resolver: zodResolver(Schema),
-    // なぜ values か: 編集対象（vendor）が変わるたびに既存値をプリフィルする。
     values: toFormValues(vendor),
   });
 

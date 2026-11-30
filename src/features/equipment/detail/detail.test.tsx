@@ -13,9 +13,6 @@ import {
 import { renderWithStore, seedStore, setupStoreIsolation } from '@/test/renderWithStore';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-// なぜ: tsc -b はプロジェクト参照ごとに独立したプログラムのため、vitest.setup.ts
-// （tsconfig.node.json側）の副作用importだけではtsconfig.app.json側の型解決に
-// jest-domのmatcher拡張が伝播しない。テストファイル側でも明示的にimportし型を解決する。
 import '@testing-library/jest-dom/vitest';
 import type { ReactElement } from 'react';
 import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom';
@@ -237,9 +234,6 @@ describe('EquipmentDetail: 項目ステータス(D-014)', () => {
 });
 
 describe('EquipmentDetail: 記録ボタン', () => {
-  // なぜ変更したか: Phase 7 で実施記録登録モーダル(ServiceRecordModal)を接続し、記録ボタンを活性化した。
-  // 旧テストは接続前の先行設置(常時disabled)を検証していたが、活性化が仕様(07-service-record-modal.md)の
-  // ため期待値を活性へ是正する(テストを弱める改変ではない)。起動結節点の検証は serviceRecordLaunch.test.tsx。
   it('各項目行の記録ボタンが活性で表示される', () => {
     seedEquipmentFullMasters();
     seedEquipmentFullServiceItemsAndRecords();

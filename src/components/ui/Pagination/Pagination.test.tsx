@@ -1,8 +1,5 @@
 import { Pagination } from '@/components/ui/Pagination';
 import { buildPageItems, ELLIPSIS } from '@/components/ui/Pagination/pageItems';
-// なぜ: tsc -b はプロジェクト参照ごとに独立したプログラムのため、vitest.setup.ts
-// （tsconfig.node.json側）の副作用importだけではtsconfig.app.json側の型解決に
-// jest-domのmatcher拡張が伝播しない。テストファイル側でも明示的にimportし型を解決する。
 import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';

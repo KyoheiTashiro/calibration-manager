@@ -22,7 +22,6 @@ export const PwaInstallSection = (): ReactElement => {
     } catch {
       // インストール操作の失敗は無視する
     } finally {
-      // なぜ: Chrome は同一イベントの再 prompt() を許さないため、結果に関わらず deferred を破棄する。
       clearDeferredPrompt();
     }
   };

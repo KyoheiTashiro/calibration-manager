@@ -27,7 +27,6 @@ const buildNotification = (isRead: boolean): Notification => ({
 });
 
 describe('AppLayout', () => {
-  // なぜ必須か: Headerがstoreの未読件数を購読するため、テスト間の状態持ち越しを断つ
   beforeEach(setupStoreIsolation);
 
   it('サイドバーのナビゲーションリンクが9個表示されること', () => {

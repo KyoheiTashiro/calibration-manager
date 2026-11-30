@@ -2,10 +2,6 @@
  * 入力体験向けの厳密検証（管理番号のユニークチェック等）はここで担う。
  * 永続化データの構造検証は `src/store/schema.ts` の equipmentSchema が別途担う。
  *
- * なぜフォーム値をすべて string ベースに保つか: HTML input/select の値は本質的に文字列であり、
- * defaultValues/reset に渡す型と register 対象の型を一致させ、preprocess/transform による
- * resolver の入出力型ズレを避ける（VendorModal/schema.ts と同方針）。
- *
  * なぜ managementNo のユニークチェックを呼び出し側でスキーマ生成する形にするか: 自身以外の
  * Equipment.managementNo 一覧はストアの状態（レンダー時点）に依存するため、コンポーネント側で
  * `Object.values(equipment)` から算出し `createSchema(existingManagementNumbers)` に

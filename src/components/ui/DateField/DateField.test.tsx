@@ -1,9 +1,6 @@
 import { DateField } from '@/components/ui/DateField';
 import type * as TimeUtils from '@/utils/time';
 import { render, screen } from '@testing-library/react';
-// なぜ: tsc -b はプロジェクト参照ごとに独立したプログラムのため、vitest.setup.ts
-// （tsconfig.node.json側）の副作用importだけではtsconfig.app.json側の型解決に
-// jest-domのmatcher拡張が伝播しない。テストファイル側でも明示的にimportし型を解決する。
 import '@testing-library/jest-dom/vitest';
 import userEvent from '@testing-library/user-event';
 import { createRef, type ReactElement } from 'react';

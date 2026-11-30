@@ -32,8 +32,6 @@ export const ManualSearchBar = ({ contentRef }: Props): ReactElement => {
   };
 
   return (
-    // なぜ sticky か: 一致間をジャンプしている間も検索フィールド・件数・操作ボタンを
-    // 見えたままにするため。スクロールコンテナはレイアウトの main 要素。
     <div className='sticky top-0 z-10 -my-1 bg-white py-2'>
       <div className='flex items-center gap-2'>
         <input

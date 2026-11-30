@@ -17,8 +17,6 @@ const SAMPLE_ROWS = [
 ] as const;
 
 export const Sample: StoryObj<typeof meta> = {
-  // なぜargsが必要か: renderで独自のテーブル構造を描画するため個々のargsは使わないが、
-  // StoryObjの型上componentが要求するargsを満たす必要があるため代表値を渡す。
   args: {
     children: null,
   },
@@ -56,10 +54,7 @@ const WIDE_COLUMN_LABELS = [
   'ステータス',
 ] as const;
 
-// なぜ: 横スクロール仕様を確認するため、意図的に8列超の広いテーブルを用意する。
 export const WideScrollable: StoryObj<typeof meta> = {
-  // なぜargsが必要か: renderで独自のテーブル構造を描画するため個々のargsは使わないが、
-  // StoryObjの型上componentが要求するargsを満たす必要があるため代表値を渡す。
   args: {
     children: null,
   },
@@ -87,11 +82,7 @@ export const WideScrollable: StoryObj<typeof meta> = {
   ),
 };
 
-// なぜ: 長文セルの省略仕様(D-087)を確認するため、最大幅を超える文字列を含む行を用意する。
-// ホバーで title 属性による全文表示も確認できる。
 export const TruncatedCell: StoryObj<typeof meta> = {
-  // なぜargsが必要か: renderで独自のテーブル構造を描画するため個々のargsは使わないが、
-  // StoryObjの型上componentが要求するargsを満たす必要があるため代表値を渡す。
   args: {
     children: null,
   },

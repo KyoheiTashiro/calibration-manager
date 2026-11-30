@@ -11,6 +11,7 @@
 ### setup（`vitest.setup.ts`）
 
 - `@testing-library/jest-dom/vitest` の matcher を読み込み
+  - matcher を使うテストファイルは、冒頭でも同じ import を明示する(D-111)。`tsc -b` はプロジェクト参照ごとに独立して型を解決するため、`tsconfig.node.json` 側の `vitest.setup.ts` で読み込むだけでは、`tsconfig.app.json` 側のテストファイルに matcher の型が伝わらない
 - `afterEach` で `cleanup()`（テスト間の DOM 汚染防止）
 - jsdom は `HTMLDialogElement` のモーダル API（`showModal` / `close`）未実装のため polyfill
 

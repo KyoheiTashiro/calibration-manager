@@ -38,8 +38,6 @@ export const useEquipmentFormCore = ({
   const equipmentMap = useAppStore((state) => state.equipment);
   const vendors = useAppStore((state) => state.vendors);
 
-  // なぜ: ユニーク検証は「自身以外」の管理番号一覧を対象にする（編集時に自身の値を再送信しても
-  // エラーにしないため）。新規時は excludeEquipmentId が undefined なので誰も除外されない。
   const existingManagementNumbers = useMemo(
     () =>
       Object.values(equipmentMap)

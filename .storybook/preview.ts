@@ -5,8 +5,6 @@
 
 import type { Preview } from '@storybook/react-vite';
 
-// なぜ副作用importとして許可するか: Tailwindのグローバルスタイル・トークン定義（@theme）を
-// Storybookのプレビュー全体に適用するため（src/main.tsxと同じCSSエントリを読み込む）。
 import '../src/styles/index.css';
 
 const preview: Preview = {

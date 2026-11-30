@@ -2,9 +2,6 @@
  * 発注ダイアログ（planned → ordered、screen-design/08-service-orders.md）のフォームスキーマ
  * （RHF + zodResolver）。日付整合（orderedDate ≤ dueDate）は警告表示のみでブロックしない（D-019）ため
  * zod では扱わずコンポーネント側で判定する。
- *
- * なぜフォーム値を string ベースに保つか: HTML input の値は本質的に文字列であり、number への変換は
- * 検証成功後（submit ハンドラ）に限る。ServiceItemModal / schema.ts と同方針。
  */
 
 import { optionalNonNegativeIntegerString } from '@/utils/form';

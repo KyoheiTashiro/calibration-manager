@@ -67,7 +67,6 @@ export const ImportSection = ({ state }: Props): ReactElement => {
   const { label } = ENTITY_CSV_SPECS[kind];
   const canConfirm = viewState.step === IMPORT_STEP.PREVIEW && viewState.result.entities !== null;
 
-  // なぜ: 検証結果の陳腐化を防ぐため、選択済みファイル・プレビュー・input値をまとめて破棄する。
   const clearSelection = (): void => {
     validationSeq.current += 1;
     setViewState({ step: IMPORT_STEP.IDLE });

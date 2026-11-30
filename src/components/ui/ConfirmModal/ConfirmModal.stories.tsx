@@ -15,7 +15,6 @@ export const Default: StoryObj<typeof meta> = {
     title: '機器を削除しますか?',
     message: 'この操作は取り消せません。',
     confirmLabel: '削除',
-    // なぜ: 手動確認用ストーリーのためonConfirm/onCancelは何もしないダミー関数でよい。
     onConfirm: (): void => undefined,
     onCancel: (): void => undefined,
   },

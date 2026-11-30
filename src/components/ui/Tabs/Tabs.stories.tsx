@@ -16,9 +16,6 @@ const SAMPLE_TABS = [
   { key: 'tab-three', label: '履歴' },
 ] as const;
 
-// なぜ: Tabsは制御コンポーネント（activeKey/onChangeを親から受け取る）のため、
-// Storybook上で実際にクリック操作を確認できるようuseStateで選択状態を持つ
-// デモ用ラッパーをストーリーファイル内に定義する。
 const TabsDemo = ({ actions }: { actions?: ReactNode }): ReactElement => {
   const [activeKey, setActiveKey] = useState('tab-one');
 
@@ -28,8 +25,6 @@ const TabsDemo = ({ actions }: { actions?: ReactNode }): ReactElement => {
 };
 
 export const Default: StoryObj<typeof meta> = {
-  // なぜargsが必要か: renderでTabsDemo（useStateラッパー）を描画するため個々のargsは使わないが、
-  // StoryObjの型上componentが要求するargsを満たす必要があるため代表値を渡す。
   args: {
     tabs: SAMPLE_TABS,
     activeKey: 'tab-one',

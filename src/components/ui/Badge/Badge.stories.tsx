@@ -15,8 +15,6 @@ export const Default: StoryObj<typeof meta> = {
   },
 };
 
-// なぜ: Badgeは形状（ピル型）のみを提供する汎用コンポーネントで色の意味を持たない
-// （Badge.tsx参照）ため、className経由で任意の色を注入できることを示すストーリー。
 export const ColorInjection: StoryObj<typeof meta> = {
   args: {
     className: 'bg-green-100 text-green-800',

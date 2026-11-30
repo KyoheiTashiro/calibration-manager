@@ -19,7 +19,6 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
-    // なぜ: 例外を握りつぶさず、原因調査ができるようコンソールに残す。
     console.error('予期しないエラーが発生しました', error, errorInfo);
   }
 

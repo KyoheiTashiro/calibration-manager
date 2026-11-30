@@ -13,11 +13,7 @@ export default meta;
 const VARIANTS = ['primary', 'secondary', 'danger'] as const;
 const SIZES = ['md', 'sm'] as const;
 
-// なぜ: variant × size の全6通りを一覧できるグリッド表示にすることで、
-// 個別ストーリーを6つ用意するより一目で比較できるようにする。
 export const AllCombinations: StoryObj<typeof meta> = {
-  // なぜargsが必要か: renderで独自にvariant×sizeの一覧を描画するため個々のargsは使わないが、
-  // StoryObjの型上componentが要求するargsを満たす必要があるため代表値を渡す。
   args: {
     children: 'ボタン',
   },

@@ -56,8 +56,6 @@ export const Select = ({
     selectByIndex,
   } = useSelectBehavior({ options: allOptions, value, onChange, onBlur });
 
-  // なぜ: register()/RHF field.ref に相当する外部 ref と、フォーカス管理用の内部 triggerRef の
-  // 両方に同じ DOM ノードを伝播させる（DateField.tsx の setInputRefs と同じ理由・同じ形）。
   const setTriggerRef = useCallback(
     (node: HTMLButtonElement | null): void => {
       triggerRef.current = node;

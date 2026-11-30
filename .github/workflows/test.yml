@@ -1,5 +1,3 @@
-# なぜ: lint失敗がテスト・ビルド確認をブロックしないよう、
-# testワークフローをlintワークフローと独立させる（docs/architecture/tech-stack.md「CI構成の方針」）。
 name: test
 
 on:

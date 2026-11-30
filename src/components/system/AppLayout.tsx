@@ -4,8 +4,6 @@ import { useEffect, useState, type ReactElement } from 'react';
 import { Outlet } from 'react-router-dom';
 
 export const AppLayout = (): ReactElement => {
-  // なぜローカルuseStateか: サイドバーオーバーレイの開閉はUI一時状態であり、
-  // 永続化対象ではないためstoreに置かない。
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
   const handleMenuClick = (): void => {

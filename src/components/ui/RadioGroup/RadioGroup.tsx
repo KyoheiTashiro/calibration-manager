@@ -8,8 +8,6 @@ type Props = {
   ref?: Ref<HTMLInputElement>;
 } & InputHTMLAttributes<HTMLInputElement>;
 
-// なぜ: ラジオ群は fieldset/legend でグループ名を与える構造が必要で、単一 input の
-// TextField / Select と DOM 構造が異なるため別コンポーネントにする。
 export const RadioGroup = ({
   label,
   options,

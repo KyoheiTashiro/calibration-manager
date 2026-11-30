@@ -85,10 +85,6 @@ export const VendorList = (): ReactElement => {
                     <Td>{vendor.contactPerson ?? UNSET_LABEL}</Td>
                     <Td>{vendor.phone ?? UNSET_LABEL}</Td>
                     <Td>{vendor.email ?? UNSET_LABEL}</Td>
-                    {/* なぜ td 直下に Button を並べるか: div でラップして1階層深くすると
-                        jsx-a11y(control-has-associated-label) の既定探索深度(2)を超えて
-                        ボタン内テキストを検出できず誤検知するため、td を flex コンテナ化して
-                        ラッパーを1段省く。 */}
                     <Td className='flex gap-2' truncate={false}>
                       <Button
                         variant='secondary'

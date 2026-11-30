@@ -6,8 +6,6 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter } from 'react-router-dom';
 import { registerSW } from 'virtual:pwa-register';
 
-// なぜ副作用importとして許可するか: Tailwindのグローバルスタイル・トークン定義（@theme）を
-// アプリ全体に適用するためエントリポイントで一度だけ読み込む必要がある。
 import '@/styles/index.css';
 
 // なぜ: GitHub Pagesは任意パスへのフォールバックができず、`BrowserRouter` では

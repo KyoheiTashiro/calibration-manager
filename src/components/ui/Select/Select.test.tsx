@@ -1,9 +1,6 @@
 import { Select } from '@/components/ui/Select';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-// なぜ: tsc -b はプロジェクト参照ごとに独立したプログラムのため、vitest.setup.ts
-// （tsconfig.node.json側）の副作用importだけではtsconfig.app.json側の型解決に
-// jest-domのmatcher拡張が伝播しない。テストファイル側でも明示的にimportし型を解決する。
 import '@testing-library/jest-dom/vitest';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -14,8 +11,6 @@ const OPTIONS = [
   { value: 'vendorC', label: '取引先C' },
 ];
 
-// なぜ: onChange 必須 prop を満たすだけで呼び出しを assert しないテスト用の共有ダミー
-// (Select.stories.tsx の noop と同じ対処)。呼び出しを検証するテストは個別に vi.fn() を使う。
 const noop = (): void => {
   // no-op
 };

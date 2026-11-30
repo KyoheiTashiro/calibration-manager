@@ -2,8 +2,6 @@ import { StatusBadge } from '@/components/domain/StatusBadge';
 import { SERVICE_ITEM_STATUS, type ServiceItemStatus } from '@/domain/serviceItemStatus';
 import { statusBadgeClass, statusBadgeLabel } from '@/domain/statusBadge';
 import { render, screen } from '@testing-library/react';
-// なぜ: tsc -b はプロジェクト参照ごとに独立したプログラムのため、テストファイル側でも
-// jest-domのmatcher型を明示importする（src/components/ui/Badge/Badge.test.tsx と同じ理由）。
 import '@testing-library/jest-dom/vitest';
 import { describe, expect, it } from 'vitest';
 

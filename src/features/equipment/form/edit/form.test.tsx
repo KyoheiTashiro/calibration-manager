@@ -7,9 +7,6 @@ import { toServiceItem, toServiceOrder } from '@/test/entityBuilders';
 import { renderWithStore, seedStore, setupStoreIsolation } from '@/test/renderWithStore';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-// なぜ: tsc -b はプロジェクト参照ごとに独立したプログラムのため、vitest.setup.ts
-// （tsconfig.node.json側）の副作用importだけではtsconfig.app.json側の型解決に
-// jest-domのmatcher拡張が伝播しない。テストファイル側でも明示的にimportし型を解決する。
 import '@testing-library/jest-dom/vitest';
 import type { ReactElement } from 'react';
 import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom';

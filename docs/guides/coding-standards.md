@@ -152,7 +152,7 @@ Lint/Format は **oxlint + oxfmt**（ESLint/Prettier ではない）。多くは
 ## 9. コメント / 言語
 
 - **コード内コメント・テスト名・UI 文言・docs はすべて日本語**。
-- **「なぜ」を日本語コメントで残す**（設定ファイルにも徹底）。`no-inline-comments` は意図的に off。
+- **非自明な「なぜ」だけを日本語コメントで残す**(D-111)。残す対象は、ライブラリや実行環境の制約、lint 回避、素直に書き直すと壊れる実装の理由。コード・型エラー・lint から読み取れる理由は書かない。複数ファイルに共通する理由は docs か正本の1箇所に書き、各ファイルで繰り返さない。設定ファイルのルール緩和には従来どおり理由を添える。`no-inline-comments` は意図的に off。
 - **JSDoc を積極使用**（純関数・selector・型・slice）。`@see {@link ...}` も使う。
 - **lint 抑制は理由付き**: `// oxlint-disable-next-line <rule> -- <理由（日本語）>`。
 - **コミットメッセージのみ英語**・小文字・簡潔（`fix due date calc`, `refactor notification slice`）。Conventional Commits 風 prefix（`fix`/`refactor`/`add`/`remove`）だが厳格でない。

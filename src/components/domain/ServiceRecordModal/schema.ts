@@ -2,10 +2,6 @@
  * ServiceRecordModal のフォームスキーマ（RHF + zodResolver 用）。
  * 入力体験向けの検証（必須・日付形式・結果 enum）をここで担う。
  * 永続化データの構造検証は `src/store/schema.ts` の serviceRecordSchema が別途担う。
- *
- * なぜフォーム値をすべて string ベースに保つか: HTML input/radio の値は本質的に文字列であり、
- * defaultValues/reset に渡す型と register 対象の型を一致させ、preprocess/transform による
- * resolver の入出力型ズレを避ける（ServiceItemModal/schema.ts と同方針）。
  */
 
 import { TEXT_LIMIT } from '@/constants/textLimits';

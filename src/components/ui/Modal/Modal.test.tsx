@@ -1,7 +1,5 @@
 import { Modal } from '@/components/ui/Modal';
 import { fireEvent, render, screen } from '@testing-library/react';
-// なぜ: vitest.setup.ts（tsconfig.node.json側）の副作用importだけではtsconfig.app.json側の
-// 型解決にjest-domのmatcher拡張が伝播しないため、テストファイル側でも明示的にimportする。
 import '@testing-library/jest-dom/vitest';
 import { describe, expect, it, vi } from 'vitest';
 
