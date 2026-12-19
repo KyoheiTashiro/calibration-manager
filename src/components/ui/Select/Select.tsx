@@ -128,7 +128,11 @@ export const Select = ({
                 <button
                   key={option.value}
                   type='button'
-                  ref={isFocused ? (node) => node?.scrollIntoView({ block: 'nearest' }) : undefined}
+                  ref={
+                    isFocused
+                      ? (node): void => node?.scrollIntoView({ block: 'nearest' })
+                      : undefined
+                  }
                   id={`${selectId}-option-${index.toString()}`}
                   // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- 上記combobox同様の理由
                   role='option'
