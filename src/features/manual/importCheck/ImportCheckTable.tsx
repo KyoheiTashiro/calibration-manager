@@ -19,13 +19,16 @@ export const ImportCheckTable = ({ kind }: Props): ReactElement => (
     </TableHead>
     <TableBody>
       {IMPORT_CHECK_COLUMNS[kind].map((column) => (
-        <tr key={column.key}>
+        <tr key={column.key} className='align-top'>
           <Td>
             <code className='rounded bg-slate-100 px-1 py-0.5'>{column.key}</code>
           </Td>
           <Td>{column.label}</Td>
           <Td>{COLUMN_REQUIREMENT_LABELS[column.requirement]}</Td>
-          <Td>{column.description}</Td>
+          {/* 説明文は全文を読ませるため、一覧向けの省略(D-087)を外して折り返す */}
+          <Td className='min-w-64' truncate={false}>
+            {column.description}
+          </Td>
         </tr>
       ))}
     </TableBody>
