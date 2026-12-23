@@ -14,6 +14,9 @@ import { mergeConfig } from 'vite';
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.tsx'],
   addons: ['@storybook/addon-a11y'],
+  // なぜ: 既定の docgenServer は TypeScript 7 が持たない compiler API を要し、Controls と Docs に
+  // props が表示されない。react-docgen による従来方式を選んで表示を維持する。
+  features: { docgenServer: false },
   framework: {
     name: '@storybook/react-vite',
     options: {
