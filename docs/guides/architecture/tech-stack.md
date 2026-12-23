@@ -15,7 +15,7 @@
 | CSVバックアップ | 追加ライブラリを導入せず、Web標準（Blob/File API）で入出力し、`store/schema.ts` のzodスキーマを再利用して検証する。文字コードはUTF-8 BOM付き（domain-model.md §5） |
 | 永続化          | LocalStorage（zustand persist・キー `calibration-manager:v1`・version 2）                                                                                              |
 | ホスティング    | GitHub Pages（base path `/calibration-manager/`）                                                                                                               |
-| CI              | GitHub Actions の `ci.yml`: format・lint・test・build の全ジョブが成功した場合のみ GitHub Pages へ deploy（D-113）                                                      |
+| CI              | GitHub Actions: `ci.yml`（format・lint・test・build）と `deploy.yml`（CI の全ジョブが成功した場合のみ GitHub Pages へ deploy）（D-113）                                     |
 | PWA             | `vite-plugin-pwa`（Workbox ベース・自動SW生成・manifest生成・`autoUpdate`）                                                                                      |
 | Lint/Format     | oxlint + oxfmt                                                                                                                                                         |
 | テスト          | Vitest + Testing Library（component）+ fast-check（domain の property test）                                                                                           |
@@ -35,7 +35,7 @@ calibration-manager はバックエンドを持たず、機器台帳という性
 
 ## CI構成の方針
 
-GitHub Actions は `ci.yml` に統一している。`format`、`lint`、`test`、`build` を並列のジョブに分けて失敗原因を切り分けやすくし、`deploy` はこれら全ての成功を条件に `main` でのみ実行する。検証に失敗した内容が公開されるのを防ぐためである（D-113）。詳細は [deploy.md](../infra/deploy.md) を参照。
+GitHub Actions は `ci.yml` と `deploy.yml` に分けている。`ci.yml` は `format`、`lint`、`test`、`build` を並列のジョブにして失敗原因を切り分けやすくする。`deploy.yml` は `ci.yml` を呼び出し、全ジョブの成功を条件に `main` でのみデプロイする。検証に失敗した内容が公開されるのを防ぐためである（D-113）。詳細は [deploy.md](../infra/deploy.md) を参照。
 
 ## テスト戦略の方針
 

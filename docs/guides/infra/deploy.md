@@ -4,14 +4,15 @@
 
 ## GitHub Actions ワークフロー
 
-CI とデプロイは `.github/workflows/ci.yml` に統一する。CI の全ジョブが成功しない限りデプロイしない(D-113)。
+CI は `ci.yml`、デプロイは `deploy.yml` に分ける。`deploy.yml` は `ci.yml` を呼び出し、CI の全ジョブが成功しない限りデプロイしない(D-113)。
 
-- **trigger**: `main` ブランチへの push、pull request、`workflow_dispatch` による手動実行
 - **Node**: 24
 - **timeout**: 全ジョブに `timeout-minutes` を設定し、止まったまま実行時間を使い続けるのを防ぐ。デプロイも対象
-- **concurrency**: 同じブランチの古い実行を自動キャンセルする。続けて push したときに、古い内容が後からデプロイされるのを防ぐ
+- **concurrency**: 古い実行を自動キャンセルする。続けて push したときに、古い内容が後からデプロイされるのを防ぐ
 
-### CI ジョブ
+### ci.yml
+
+- **trigger**: pull request と、`deploy.yml` からの呼び出し
 
 次のジョブを並列に実行する。
 
@@ -20,12 +21,14 @@ CI とデプロイは `.github/workflows/ci.yml` に統一する。CI の全ジ�
 - `test`: `npm run test` と `npm run test:coverage`
 - `build`: `npm run build`。`main` では `dist` を GitHub Pages 用の artifact としてアップロードする
 
-### deploy ジョブ
+### deploy.yml
 
-- `needs: [format, lint, test, build]`。1つでも失敗するとスキップされる
-- `main` でのみ実行する。手動実行の場合も CI の成功を必須とする
-- `build` ジョブの artifact を `actions/deploy-pages` で GitHub Pages へデプロイ
+- **trigger**: `main` ブランチへの push と、`workflow_dispatch` による手動実行
+- `ci` ジョブで `ci.yml` を呼び出す。手動実行の場合も CI を必ず通す
+- `deploy` ジョブは `needs: ci` とし、CI が1つでも失敗するとスキップする。`main` でのみ実行する
+- CI の `build` ジョブが作った artifact を `actions/deploy-pages` で GitHub Pages へデプロイする
 - environment: `github-pages`
+- `main` の CI は `deploy.yml` の実行に含まれるため、README のバッジは `deploy` のみとする
 
 ## Vite 設定
 

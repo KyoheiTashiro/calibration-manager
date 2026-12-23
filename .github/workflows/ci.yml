@@ -1,10 +1,8 @@
 name: ci
 
 on:
-  push:
-    branches: [main]
   pull_request:
-  workflow_dispatch:
+  workflow_call:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -66,19 +64,3 @@ jobs:
         if: github.ref == 'refs/heads/main'
         with:
           path: dist
-
-  deploy:
-    needs: [format, lint, test, build]
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-slim
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/configure-pages@v6
-      - uses: actions/deploy-pages@v5
-        id: deployment
