@@ -7,8 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/KyoheiTashiro/calibration-manager/actions/workflows/deploy.yml"><img src="https://github.com/KyoheiTashiro/calibration-manager/actions/workflows/deploy.yml/badge.svg" alt="deploy" /></a>
-  <a href="https://github.com/KyoheiTashiro/calibration-manager/actions/workflows/test.yml"><img src="https://github.com/KyoheiTashiro/calibration-manager/actions/workflows/test.yml/badge.svg" alt="test" /></a>
+  <a href="https://github.com/KyoheiTashiro/calibration-manager/actions/workflows/ci.yml"><img src="https://github.com/KyoheiTashiro/calibration-manager/actions/workflows/ci.yml/badge.svg" alt="ci" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
 </p>
 

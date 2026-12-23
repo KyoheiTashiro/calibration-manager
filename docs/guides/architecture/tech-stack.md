@@ -15,7 +15,7 @@
 | CSVバックアップ | 追加ライブラリを導入せず、Web標準（Blob/File API）で入出力し、`store/schema.ts` のzodスキーマを再利用して検証する。文字コードはUTF-8 BOM付き（domain-model.md §5） |
 | 永続化          | LocalStorage（zustand persist・キー `calibration-manager:v1`・version 2）                                                                                              |
 | ホスティング    | GitHub Pages（base path `/calibration-manager/`）                                                                                                               |
-| CI              | GitHub Actions 3ワークフロー: test（test/coverage/build）・lint（oxlint typed + oxfmt check）・deploy（GitHub Pages deploy）                                     |
+| CI              | GitHub Actions の `ci.yml`: format・lint・test・build の全ジョブが成功した場合のみ GitHub Pages へ deploy（D-113）                                                      |
 | PWA             | `vite-plugin-pwa`（Workbox ベース・自動SW生成・manifest生成・`autoUpdate`）                                                                                      |
 | Lint/Format     | oxlint + oxfmt                                                                                                                                                         |
 | テスト          | Vitest + Testing Library（component）+ fast-check（domain の property test）                                                                                           |
@@ -35,7 +35,7 @@ calibration-manager はバックエンドを持たず、機器台帳という性
 
 ## CI構成の方針
 
-GitHub Actions を4ワークフローに分割している。`test`（Vitestによるテスト・カバレッジ・ビルド確認）、`lint`（oxlint typed モード）、`format`（oxfmt のフォーマットチェック）、`deploy`（GitHub Pagesへのデプロイ）をそれぞれ独立させることで、lintの失敗がデプロイをブロックしない・逆にデプロイの失敗原因を切り分けやすい、といった構成上のメリットを得ている。
+GitHub Actions は `ci.yml` に統一している。`format`、`lint`、`test`、`build` を並列のジョブに分けて失敗原因を切り分けやすくし、`deploy` はこれら全ての成功を条件に `main` でのみ実行する。検証に失敗した内容が公開されるのを防ぐためである（D-113）。詳細は [deploy.md](../infra/deploy.md) を参照。
 
 ## テスト戦略の方針
 

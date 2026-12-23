@@ -4,27 +4,27 @@
 
 ## GitHub Actions ワークフロー
 
-`.github/workflows/deploy.yml` の構成:
+CI とデプロイは `.github/workflows/ci.yml` に統一する。CI の全ジョブが成功しない限りデプロイしない(D-113)。
 
-- **trigger**: `main` ブランチへの push + `workflow_dispatch`（手動実行）
-- **runner**: `ubuntu-slim`
+- **trigger**: `main` ブランチへの push、pull request、`workflow_dispatch` による手動実行
 - **Node**: 24
-- **ジョブ分離**: `build` ジョブと `deploy` ジョブに分離
-- **concurrency**: `group: pages`、`cancel-in-progress: true`（重複実行を自動キャンセル）
+- **timeout**: 全ジョブに `timeout-minutes` を設定し、止まったまま実行時間を使い続けるのを防ぐ。デプロイも対象
+- **concurrency**: 同じブランチの古い実行を自動キャンセルする。続けて push したときに、古い内容が後からデプロイされるのを防ぐ
 
-### build ジョブ
+### CI ジョブ
 
-1. `actions/checkout@v7`
-2. `actions/setup-node@v6` (Node 24、npm キャッシュ有効)
-3. `npm ci`
-4. `npm run build`
-5. `actions/configure-pages@v6`
-6. `actions/upload-pages-artifact@v5` (`path: dist`)
+次のジョブを並列に実行する。
+
+- `format`: `npm run format:check`
+- `lint`: `npm run lint:typed`
+- `test`: `npm run test` と `npm run test:coverage`
+- `build`: `npm run build`。`main` では `dist` を GitHub Pages 用の artifact としてアップロードする
 
 ### deploy ジョブ
 
-- `needs: build`
-- `actions/deploy-pages@v5` で GitHub Pages へデプロイ
+- `needs: [format, lint, test, build]`。1つでも失敗するとスキップされる
+- `main` でのみ実行する。手動実行の場合も CI の成功を必須とする
+- `build` ジョブの artifact を `actions/deploy-pages` で GitHub Pages へデプロイ
 - environment: `github-pages`
 
 ## Vite 設定

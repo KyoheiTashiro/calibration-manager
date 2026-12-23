@@ -15,7 +15,7 @@ if git diff --quiet HEAD 2>/dev/null && git diff --cached --quiet 2>/dev/null; t
   exit 0
 fi
 
-# CI(lint.yml / test.yml) と同じチェック + CLAUDE.md 完了条件の tsc
+# CI(ci.yml) と同じチェック + CLAUDE.md 完了条件の tsc
 out=$(npm run lint:typed 2>&1 && npm run format:check 2>&1 && npx tsc -b --noEmit 2>&1 && npm run test:coverage 2>&1)
 status=$?
 
