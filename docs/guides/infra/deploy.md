@@ -28,7 +28,7 @@ CI は `ci.yml`、デプロイは `deploy.yml` に分ける。`deploy.yml` は `
 - `deploy` ジョブは `needs: ci` とし、CI が1つでも失敗するとスキップする。`main` でのみ実行する
 - CI の `build` ジョブが作った artifact を `actions/deploy-pages` で GitHub Pages へデプロイする
 - environment: `github-pages`
-- `main` の CI は `deploy.yml` の実行に含まれるため、README のバッジは `deploy` のみとする
+- `main` の CI は `deploy.yml` の実行に含まれるため、README のバッジは `deploy.yml` のものだけを置く。バッジはワークフロー名を表示するため、名前を `CI / deploy` として両方の結果を表すことを示す
 
 ## Vite 設定
 
