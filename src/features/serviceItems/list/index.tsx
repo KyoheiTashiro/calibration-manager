@@ -1,5 +1,6 @@
 import { ServiceItemModal, ServiceOrderModal, ServiceRecordModal } from '@/components/domain';
 import { Button, EmptyState, Pagination, usePagination } from '@/components/ui';
+import { ROUTES } from '@/constants/routes';
 import { FilterBar } from '@/features/serviceItems/list/components/FilterBar';
 import { ServiceItemTable } from '@/features/serviceItems/list/components/ServiceItemTable';
 import {
@@ -10,6 +11,7 @@ import {
 } from '@/features/serviceItems/list/hooks';
 import { serviceItemRowsOf, type ServiceItemRow } from '@/store/selectors';
 import { useAppStore } from '@/store/useAppStore';
+import { useSafeNavigate } from '@/utils/navigation';
 import { todayIsoDate } from '@/utils/time';
 import { useMemo, useState, type ReactElement } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -23,6 +25,7 @@ type ModalKind = (typeof MODAL_KIND)[keyof typeof MODAL_KIND];
 type ModalState = { kind: ModalKind; row: ServiceItemRow };
 
 export const ServiceItemList = (): ReactElement => {
+  const safeNavigate = useSafeNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const serviceItems = useAppStore((state) => state.serviceItems);
   const equipment = useAppStore((state) => state.equipment);
@@ -67,7 +70,21 @@ export const ServiceItemList = (): ReactElement => {
     <div className='flex flex-col gap-4'>
       <h1 className='text-xl font-bold'>点検校正項目一覧</h1>
       {rows.length === 0 ? (
-        <EmptyState message='点検校正項目が未登録です' />
+        <EmptyState
+          message='点検校正項目が未登録です'
+          action={
+            <div className='flex flex-col items-center gap-4'>
+              <p className='text-sm text-slate-500'>機器の詳細画面から追加できます</p>
+              <Button
+                onClick={() => {
+                  safeNavigate(ROUTES.EQUIPMENT_LIST);
+                }}
+              >
+                機器一覧へ
+              </Button>
+            </div>
+          }
+        />
       ) : (
         <>
           <FilterBar
