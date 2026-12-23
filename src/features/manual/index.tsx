@@ -374,7 +374,7 @@ export const Manual = (): ReactElement => {
           </p>
           <p>
             ファイル名は次の表のとおり、種類と出力日の組み合わせになります。「YYYY-MM-DD」の部分には
-            出力した日付が入ります(例: equipment_2025-01-31.csv)。
+            出力した日付が年-月-日の順で入ります。
           </p>
           <CsvFileNameTable />
           <p>
